@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logowanie</title>
+</head>
+<body>
+  <main>
+    <h1>Logowanie do aplikacji lekcyjnej</h1>
+
+    <form id="loginForm">
+      <label for="login">Login:</label><br />
+      <input type="text" id="login" required /><br /><br />
+
+      <label for="password">Hasło:</label><br />
+      <input type="password" id="password" required /><br /><br />
+
+      <button type="submit">Zaloguj</button>
+    </form>
+
+    <p id="info" style="color:red; font-weight:bold;"></p>
+    <p style="margin-top:1em;">
+      Testowe konta: <strong>uczen / 1234</strong> oraz <strong>nauczyciel / abcd</strong>
+    </p>
+  </main>
+
+  <script>
+    const USERS = {
+      uczen: { password: '1234', role: 'student', landing: 'chat.html' },
+      nauczyciel: { password: 'abcd', role: 'teacher', landing: 'tnau.html' }
+    };
+
+    const form = document.getElementById('loginForm');
+    const info = document.getElementById('info');
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault(); // ważne — zablokuj domyślny submit (dzięki temu działa JS)
+      info.textContent = '';
+
+      const login = document.getElementById('login').value.trim();
+      const password = document.getElementById('password').value;
+
+      const user = USERS[login];
+      if (!user || user.password !== password) {
+        info.textContent = 'Nieprawidłowy login lub hasło.';
+        return;
+      }
+
+      // zapisz dane sesji w localStorage (inny sposób: cookies/session w backendzie)
+      localStorage.setItem('app_user', login);
+      localStorage.setItem('app_role', user.role);
+
+      // przekierowanie na stronę zależnie od roli
+      window.location.href = user.landing;
+    });
+  </script>
+</body>
+</html>
+
+</html>
